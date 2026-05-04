@@ -6,7 +6,8 @@ jpynp dosyanın son halini tanıtabilmem için github.txt dosyasına benzer form
 Bird 2026
 Monet Style
 llm
-
+https://www.kaggle.com/code/mdmahfuzsumon/birth-of-vision-when-data-became-sight
+https://www.kaggle.com/code/muhammaddanyalmalik/combination-of-models-and-same-ways
 
 8 düzelt 
 9

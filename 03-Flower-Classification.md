@@ -1,41 +1,94 @@
-Flower Classification using Transfer Learning
-Objective
-This project aims to classify 104 different species of flowers using deep learning. We leverage PyTorch, the timm library (PyTorch Image Models), and TFRecord datasets for efficient data loading.
+# 🌸 Flower Classification with Swin Transformer
 
-Key Features
-Backbone: Pre-trained state-of-the-art models (e.g., Vision Transformers or ResNet variants).
-Optimization: Mixed Precision Training (AMP) for faster GPU utilization.
-Pipeline: High-performance data fetching from TFRecords.
-Hyperparameters: Automated scaling and learning rate scheduling.
+104 farklı çiçek türünü sınıflandıran derin öğrenme projesi. Kaggle'ın **TPU Getting Started** yarışması veri seti üzerinde, **Swin Large Transformer** mimarisi ve PyTorch ile geliştirilmiştir.
 
-🏁 Model Architecture
-The model utilizes a Transfer Learning strategy. We replace the final classification head of a pre-trained backbone to match our 104 flower classes.
+---
 
-Process Flow:
+## 📌 Proje Özeti
 
-Input: Normalized flower images (
- or 
-).
-Feature Extractor: Pre-trained weights from ImageNet.
-Global Pooling: Reduces spatial dimensions to a feature vector.
-Head: Fully connected layers with Dropout for regularization.
-Output: Logits for 104 categories.
+| Özellik | Detay |
+|---|---|
+| **Model** | `swin_large_patch4_window12_384` (timm) |
+| **Veri Seti** | [TPU Getting Started – Flower Classification](https://www.kaggle.com/competitions/tpu-getting-started) |
+| **Sınıf Sayısı** | 104 çiçek türü |
+| **Görüntü Boyutu** | 384 × 384 |
+| **Eğitim Formatı** | TFRecord (JPEG) |
+| **Mixed Precision** | ✅ (AMP – `torch.amp`) |
+| **Çoklu GPU** | ✅ (`nn.DataParallel`) |
 
-📊 Performance Evaluation
-To understand where the model confuses specific flower types (e.g., distinguishing between different types of Lilies), we use a Confusion Matrix.
+---
 
-Diagonal: Represents correct predictions.
-Off-diagonal: Highlights specific species that share similar visual features (color, petal shape).
+## 🗂️ Dosya Yapısı
 
-🏁 Summary
-The model successfully converged with a validation accuracy of 97.06%. The use of AMP (Automatic Mixed Precision) significantly reduced training time without sacrificing precision. Future improvements could include Test Time Augmentation (TTA) or ensembling multiple timm architectures.
+```
+├── flower-classification.ipynb   # Ana notebook
+├── README.md                     # Bu dosya
+└── submission.csv                # Kaggle submission (eğitim sonrası oluşur)
+```
 
+---
 
-https://www.kaggle.com/code/tamertokgz/flowerclassification/notebook
-https://huggingface.co/spaces/TamerTokgoz/FlowerClassification
-<img width="1220" height="495" alt="image" src="https://github.com/user-attachments/assets/f9720e5d-197a-41c3-8761-8bf011170742" />
+## ⚙️ Kurulum
 
+```bash
+pip install torch torchvision timm scikit-learn tqdm pillow pandas matplotlib
+pip install tfrecord
+```
 
-<img width="469" height="631" alt="image" src="https://github.com/user-attachments/assets/22dd566b-d8f7-4b07-abe6-d8b97fed33f3" />
+> **Not:** Bu notebook Kaggle ortamı için tasarlanmıştır. Veri seti yolları `/kaggle/input/tpu-getting-started/` olarak ayarlanmıştır.
 
-<img width="1560" height="656" alt="image" src="https://github.com/user-attachments/assets/8db88a66-b005-4ed1-9c9f-21a12eb7cc08" />
+---
+
+## 🧠 Model Mimarisi
+
+- **Backbone:** Swin Large Transformer – 384×384 giriş boyutuna optimize edilmiş
+- **Sınıflandırıcı:** `timm` kütüphanesi ile otomatik oluşturulan linear head (104 sınıf)
+- **Dropout:** `drop_rate=0.214`, `drop_path_rate=0.118` (overfitting'e karşı)
+
+---
+
+## 🔄 Eğitim Detayları
+
+| Parametre | Değer |
+|---|---|
+| Epoch | 10 |
+| Batch Size | 16 (train), 64 (val/test) |
+| Optimizer | AdamW (`lr=3e-4`, `weight_decay=1e-5`) |
+| Scheduler | CosineAnnealingLR (`eta_min=1e-6`) |
+| Gradient Clipping | 1.0 |
+
+### Veri Artırma (Augmentation)
+
+Eğitim sırasında aşağıdaki augmentation'lar uygulanır:
+
+- `RandomResizedCrop` (scale 0.7–1.0)
+- `RandomHorizontalFlip` (p=0.618) ve `RandomVerticalFlip` (p=0.314)
+- `ColorJitter` (brightness, contrast, saturation, hue)
+- `RandomRotation` (±20°)
+- `RandomErasing` (p=0.2)
+- ImageNet normalizasyonu
+
+---
+
+## 📊 Değerlendirme Metrikleri
+
+Eğitim sonrası validation seti üzerinde hesaplanan metrikler:
+
+- **Accuracy**
+- **Macro F1 Score**
+- **Macro Precision & Recall**
+- **Confusion Matrix** (normalize edilmiş)
+
+## 📦 Kullanılan Kütüphaneler
+
+- [PyTorch](https://pytorch.org/) – Derin öğrenme framework'ü
+- [timm](https://github.com/huggingface/pytorch-image-models) – Swin Transformer modeli
+- [tfrecord](https://github.com/vahidk/tfrecord) – TFRecord dosyalarını okumak için
+- [scikit-learn](https://scikit-learn.org/) – F1, precision, recall, confusion matrix
+- [Pillow](https://python-pillow.org/), [NumPy](https://numpy.org/), [pandas](https://pandas.pydata.org/), [matplotlib](https://matplotlib.org/)
+
+---
+
+## 📄 Lisans
+
+MIT License

@@ -61,22 +61,6 @@ The model is trained with four combined loss components:
 
 ---
 
-## 🔧 Bug Fixes & Improvements Over Original
-
-| Issue | Original | Fixed |
-|---|---|---|
-| Deprecated API | `tf.data.experimental.AUTOTUNE` | `tf.data.AUTOTUNE` |
-| Model saving format | `.h5` (deprecated for subclassed models) | `.keras` + `SavedModel` export |
-| Discriminator depth | 3 conv layers | 4 conv layers (standard PatchGAN) |
-| `use_bias` | Enabled with Instance Norm | Disabled (correct practice) |
-| No `get_config()` | Missing — model not serializable | Added for save/load compatibility |
-| No LR decay | Constant learning rate | Linear decay after epoch 12 |
-| No data augmentation for photos | Only normalization | Added flip + noise jitter |
-| No prefetch | Missing | `dataset.prefetch(AUTOTUNE)` added |
-| Inference dataset | Same as training (shuffled) | Separate non-shuffled dataset |
-
----
-
 ## 📁 Repository Structure
 
 ```text

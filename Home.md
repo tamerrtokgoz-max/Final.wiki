@@ -129,7 +129,7 @@ Key Achievements
 ---
 
 # 08 🕺 Motion-S: Hierarchical Text-to-Motion Generation
-Kaggle Competition: [Motion-S: Text-to-Sign Motion Generation Si](https://www.kaggle.com/competitions/motion-s-hierarchical-text-to-motion-generation-for-sign-language)
+Kaggle Competition: [Motion-S: Text-to-Sign Motion Generation Signvrse](https://www.kaggle.com/competitions/motion-s-hierarchical-text-to-motion-generation-for-sign-language)
 
 This project addresses the complex challenge of generating realistic sign language motion tokens from natural language descriptions. By leveraging a hierarchical approach, the system maps glosses and sentences to high-dimensional motion spaces, ensuring both semantic accuracy and temporal consistency in sign language synthesis.
 

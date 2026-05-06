@@ -1,178 +1,264 @@
-# 📈 Stock Market Signal — Predict Next Day Returns
+# 📈 Stock Market Signal Prediction — Next Day Returns
 
-> **Kaggle Competition:** Stock Market Signal: Predict Next Day Returns  
-> **Görev:** Ertesi gün hisse senedi getirisinin pozitif mi negatif mi olacağını tahmin et  
-> **Metrik:** ROC-AUC
+An end-to-end Machine Learning project for predicting next-day stock market return signals using advanced feature engineering and XGBoost.
 
----
-
-## 🗂️ İçindekiler
-
-- [Problem Tanımı](#problem-tanımı)
-- [Yaklaşım](#yaklaşım)
-- [Özellik Mühendisliği](#özellik-mühendisliği)
-- [Model](#model)
-- [Sonuçlar](#sonuçlar)
-- [Kurulum](#kurulum)
-- [Kullanım](#kullanım)
-- [Dosya Yapısı](#dosya-yapısı)
+This project was developed for a Kaggle-style financial prediction competition and focuses on robust tabular modeling for noisy time-series market data.
 
 ---
 
-## Problem Tanımı
+# 🚀 Project Overview
 
-Her satır bir hisse senedinin belirli bir güne ait teknik göstergelerini içermektedir. Hedef değişken (`target`), ertesi günün getirisinin pozitif (1) mi yoksa negatif/sıfır (0) mı olacağını belirtir.
+The goal of this project is to predict whether a stock's next-day return signal will be positive or negative using technical indicators and engineered financial features.
 
-**Temel özellikler:**
+The solution includes:
+- Financial feature engineering
+- Volatility and momentum interactions
+- RSI and Bollinger Band signal combinations
+- Volume acceleration analysis
+- XGBoost ensemble modeling
+- Cross-validation evaluation
+- Kaggle submission generation
 
-| Grup | Sütunlar |
+---
+
+# 🛠️ Technologies Used
+
+| Category | Tools |
 |---|---|
-| Momentum | `momentum_20d`, `return_1d`, `return_5d` |
-| Volatilite | `volatility_20d` |
-| Teknik Göstergeler | `rsi_14`, `bb_position` |
-| Hacim | `volume_sma_ratio_10`, `volume_sma_ratio_20` |
+| Language | Python 3 |
+| ML Framework | XGBoost |
+| Data Processing | Pandas, NumPy, Polars |
+| Validation | Scikit-learn |
+| Metrics | ROC-AUC |
+| Environment | Kaggle / Jupyter Notebook |
 
 ---
 
-## Yaklaşım
+# 📂 Dataset
 
-```
-Ham Veri
-   │
-   ▼
-Özellik Mühendisliği  ←─ Polars (hız)
-   │  vol_mom_interaction
-   │  rsi_bb_signal
-   │  volume_acceleration
-   │  short_term_avg_return
-   ▼
-5-Fold KFold CV
-   │
-   ▼
-XGBoost (binary:logistic)
-   │  early stopping
-   │  L2 regularization
-   ▼
-OOF tahminleri → AUC
-Test tahminleri → submission.csv
-```
+Competition dataset includes:
+
+train.csv  
+test.csv
+
+Target variable:
+
+target
+
+Additional identifiers:
+
+id  
+stock_id
 
 ---
 
-## Özellik Mühendisliği
+# 📊 Workflow
 
-**Pandas yerine Polars** kullanılarak büyük veri setlerinde 3–5× hız kazanımı sağlanmıştır.
-
-| Yeni Özellik | Formül | Mantık |
-|---|---|---|
-| `vol_mom_interaction` | `volatility_20d × momentum_20d` | Yüksek volatilitede güçlü momentum = güçlü sinyal |
-| `rsi_bb_signal` | `rsi_14 × bb_position` | Trend hem güçlü hem aşırı alım/satım bölgesindeyse |
-| `volume_acceleration` | `vol_sma_10 / (vol_sma_20 + ε)` | Kısa vadeli hacim artışı uzun vadeye göre ivmeleniyor mu? |
-| `short_term_avg_return` | `(return_1d + return_5d) / 2` | Kısa vadeli ortalama getiri momenti |
-
----
-
-## Model
-
-**XGBoost** ile 5-Fold cross-validation:
+## 1. Data Loading
 
 ```python
-params = {
-    'objective'            : 'binary:logistic',
-    'eval_metric'          : 'auc',
-    'max_depth'            : 8,
-    'learning_rate'        : 0.01,
-    'subsample'            : 0.8,
-    'colsample_bytree'     : 0.8,
-    'min_child_weight'     : 5,
-    'reg_lambda'           : 10,      # L2 regularization
-    'early_stopping_rounds': 100,
-    'tree_method'          : 'hist',  # GPU uyumlu histogram yöntemi
-    'n_estimators'         : 1000,
-}
+df_train = pd.read_csv('train.csv')
+df_test = pd.read_csv('test.csv')
 ```
 
-**Neden bu parametreler?**
-- `min_child_weight=5` + `reg_lambda=10` → finansal verinin gürültüsüne karşı overfitting önleme
-- `early_stopping_rounds=100` → gereksiz ağaç büyümesini engeller
-- `tree_method='hist'` → hem CPU hem GPU'da hızlı çalışır
+---
+
+## 2. Exploratory Data Analysis
+
+The project performs:
+- Dataset inspection
+- Missing value analysis
+- Statistical summaries
+- Feature distribution review
 
 ---
 
-## Sonuçlar
+## 3. Feature Engineering
 
-| Fold | AUC |
-|------|-----|
-| Fold 1 | *~0.5x* |
-| Fold 2 | *~0.5x* |
-| Fold 3 | *~0.5x* |
-| Fold 4 | *~0.5x* |
-| Fold 5 | *~0.5x* |
-| **OOF Genel** | **~0.5x** |
+Custom financial signals were engineered using Polars for high-performance processing.
 
-> Kaggle'da çalıştırıldığında gerçek skorlar burada güncellenecek.
+### Engineered Features
+
+| Feature | Description |
+|---|---|
+| vol_mom_interaction | Volatility × Momentum interaction |
+| rsi_bb_signal | RSI × Bollinger Band position |
+| volume_acceleration | Short-term vs long-term volume acceleration |
+| short_term_avg_return | Average short-term return signal |
+
+Example:
+
+```python
+(pl.col('volatility_20d') * pl.col('momentum_20d')).alias('vol_mom_interaction')
+```
 
 ---
 
-## Kurulum
+# 🧠 Modeling Strategy
+
+## XGBoost Binary Classification
+
+The model uses:
+
+```python
+xgb.XGBClassifier()
+```
+
+### Key Parameters
+
+| Parameter | Value |
+|---|---|
+| Objective | binary:logistic |
+| Eval Metric | AUC |
+| Max Depth | 8 |
+| Learning Rate | 0.01 |
+| Subsample | 0.8 |
+| Colsample Bytree | 0.8 |
+| Early Stopping | 100 |
+| Tree Method | hist |
+
+---
+
+# 🔁 Cross Validation
+
+The project uses:
+
+```python
+KFold(n_splits=5)
+```
+
+Benefits:
+- More stable validation
+- Reduced overfitting risk
+- Better generalization estimates
+
+---
+
+# 📈 Evaluation Metric
+
+Primary competition metric:
+
+ROC-AUC
+
+Validation example:
+
+```python
+roc_auc_score(y_va, fold_preds)
+```
+
+---
+
+# 📦 Submission Generation
+
+Predictions are averaged across folds and exported as:
+
+submission.csv
+
+Format:
+
+```python
+submission = pd.DataFrame({
+    'id': df_test['id'],
+    'target': test_preds
+})
+```
+
+---
+
+# ⚡ Performance Optimizations
+
+## Polars Integration
+Polars was used instead of pure Pandas for faster feature engineering on large datasets.
+
+## Histogram Tree Method
+XGBoost hist tree method significantly speeds up training.
+
+```python
+'tree_method': 'hist'
+```
+
+---
+
+# 📁 Project Structure
 
 ```bash
-git clone https://github.com/<kullaniciadi>/stock-market-signal-predict-ndr.git
-cd stock-market-signal-predict-ndr
-
-pip install -r requirements.txt
-```
-
-**requirements.txt:**
-```
-numpy
-pandas
-polars
-xgboost
-scikit-learn
-```
-
----
-
-## Kullanım
-
-### Kaggle Notebook olarak
-
-1. Notebook'u Kaggle'a yükle
-2. Yarışma datasını `/kaggle/input/competitions/...` yoluna bağla
-3. *Run All* ile çalıştır → `submission.csv` üretilir
-
-### Lokal ortamda
-
-```bash
-# Veri yollarını düzenle (script içinde)
-python stock_market_signal_predict_ndr.py
-```
-
----
-
-## Dosya Yapısı
-
-```
-├── stock-market-signal-predict-ndr.ipynb   # Kaggle notebook
-├── stock_market_signal_predict_ndr.py      # Temiz Python scripti
-├── submission.csv                          # Model çıktısı (git-ignored)
-├── requirements.txt
+├── stock_market_signal_predict_ndr.py
+├── train.csv
+├── test.csv
+├── submission.csv
 └── README.md
 ```
 
 ---
 
-## Notlar & Geliştirme Fikirleri
+# ▶️ Run Locally
 
-- [ ] `shuffle=True` ile KFold dene (zaman serisi sızıntısına dikkat)
-- [ ] LightGBM / CatBoost ensembleleri ekle
-- [ ] Hisse senedi bazlı lag özellikleri (`stock_id` gruplandırmalı)
-- [ ] Optuna ile hiperparametre optimizasyonu
-- [ ] SHAP değerleri ile özellik yorumlanabilirliği
+## Install Dependencies
+
+```bash
+pip install pandas numpy polars scikit-learn xgboost
+```
 
 ---
 
-## Lisans
+## Execute Script
 
-MIT
+```bash
+python stock_market_signal_predict_ndr.py
+```
+
+---
+
+# 📊 Model Strengths
+
+✅ Handles noisy financial data  
+✅ Strong tabular learning performance  
+✅ Efficient feature engineering  
+✅ Robust validation pipeline  
+✅ Fast training with histogram trees
+
+---
+
+# ⚠️ Common Challenges
+
+| Challenge | Solution |
+|---|---|
+| Financial noise | Regularization + cross-validation |
+| Overfitting | Early stopping + subsampling |
+| Slow preprocessing | Polars optimization |
+| Validation leakage | KFold structure |
+
+---
+
+# 📌 Future Improvements
+
+Potential upgrades:
+- Time-series cross validation
+- LightGBM ensemble
+- CatBoost comparison
+- Optuna hyperparameter tuning
+- Feature importance analysis
+- SHAP explainability
+- GPU acceleration
+
+---
+
+# 🏆 Competition Goal
+
+Predict next-day market return signals with high ROC-AUC performance using engineered technical indicators and ensemble tree methods.
+
+---
+
+# 👨‍💻 Author
+
+Created for:
+- Kaggle competitions
+- Quantitative finance experimentation
+- Machine learning portfolio projects
+- Financial ML research
+
+---
+
+# 📄 License
+
+This project is open-source and intended for educational and research purposes.

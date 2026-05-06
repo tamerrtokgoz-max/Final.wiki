@@ -14,6 +14,7 @@ This project demonstrates:
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-House%20Prices-blue?logo=kaggle)](https://www.kaggle.com/code/tamertokgz/house-prices-prediction-tfdf-rf)
 [![HuggingFace](https://img.shields.io/badge/HuggingFace-PredictHousePrices-blue?logo=huggingface)](https://huggingface.co/spaces/TamerTokgoz/PredictHousePrices)
+[![Github](https://img.shields.io/badge/Github-PredictHousePrices-blue?logo=github)](https://github.com/tamerrtokgoz-max/Final/blob/main/01_house-prices-prediction-tfdf-rf.ipynb)
 ---
 
 # 02 📈 Stock Market Signal Prediction — Next Day Returns
@@ -32,7 +33,8 @@ The solution includes:
 * Kaggle submission generation
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-Predict%20Next%20Day-blue?logo=kaggle)](https://www.kaggle.com/code/tamertokgz/stock-market-signal-predict-next-day-returns)
-[![HuggingFace](https://img.shields.io/badge/HuggingFace-PredictHousePrices-blue?logo=huggingface)](https://huggingface.co/spaces/aylintokgoz27/PredictNDR)
+[![HuggingFace](https://img.shields.io/badge/HuggingFace-Predict%20Next%20Day-blue?logo=huggingface)](https://huggingface.co/spaces/aylintokgoz27/PredictNDR)
+[![Github](https://img.shields.io/badge/Github-Predict%20Next%20Day-blue?logo=github)](https://github.com/tamerrtokgoz-max/Final/blob/main/02_stock-market-signal-predict-next-day-returns.ipynb)
 ---
 
 # 03 🌸 Flower Classification with Swin Transformer
@@ -53,6 +55,7 @@ The notebook includes:
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-Flower%20Classification-blue?logo=kaggle)](https://www.kaggle.com/code/tamertokgz/flowerclassification)
 [![HuggingFace](https://img.shields.io/badge/HuggingFace-FlowerClassification-blue?logo=huggingface)](https://huggingface.co/spaces/TamerTokgoz/FlowerClassification)
+[![Github](https://img.shields.io/badge/Github-FlowerClassification-blue?logo=github)](https://github.com/tamerrtokgoz-max/Final/blob/main/03_flower-classification.ipynb)
 ---
 
 # 04 🎮 ConnectX AI — Deep Reinforcement Learning & Game Strategy
@@ -73,6 +76,7 @@ The goal is to create a competitive ConnectX agent capable of making strong stra
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-Connect%20X-blue?logo=kaggle)](https://www.kaggle.com/code/tamertokgz/connect-x)
 [![HuggingFace](https://img.shields.io/badge/HuggingFace-Connect_X-blue?logo=huggingface)](https://huggingface.co/spaces/TamerTokgoz/Connect_X)
+[![Github](https://img.shields.io/badge/Github-Connect_X-blue?logo=github)](https://github.com/tamerrtokgoz-max/Final/blob/main/04_connect-x.ipynb)
 ---
 
 # 05 🔢 SVHN Digit Recognition with Deep Learning
@@ -90,6 +94,7 @@ Key Achievements:
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-Julia%20Getting%20Start-blue?logo=kaggle)](https://www.kaggle.com/code/tamertokgz/julia-getting-start)
 [![HuggingFace](https://img.shields.io/badge/HuggingFace-JuliaFirstStep-blue?logo=huggingface)](https://huggingface.co/spaces/TamerTokgoz/JuliaFirstStep)
+[![Github](https://img.shields.io/badge/Github-GettingStart-blue?logo=github)](https://github.com/tamerrtokgoz-max/Final/blob/main/05_getting-started-with-julia.ipynb)
 ---
 
 # 06 🚢 Titanic Survival Prediction with TensorFlow Decision Forests
@@ -107,6 +112,7 @@ Highlights
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-Titanik%20Machine%20Learning-blue?logo=kaggle)](https://www.kaggle.com/code/tamertokgz/titanic-tfdf)
 [![HuggingFace](https://img.shields.io/badge/HuggingFace-Titanic-blue?logo=huggingface)](https://huggingface.co/spaces/aylintokgoz27/Titanic)
+[![Github](https://img.shields.io/badge/Github-Titanic-blue?logo=github)](https://github.com/tamerrtokgoz-max/Final/blob/main/06_titanic_tfdf.ipynb)
 ---
 
 # 07 🚀 Spaceship Titanic — Survival Prediction
@@ -129,6 +135,8 @@ Key Achievements
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-Spaceship%20Titanic-blue?logo=kaggle)](https://www.kaggle.com/code/tamertokgz/spaceship-titanic)
 [![HuggingFace](https://img.shields.io/badge/HuggingFace-Spaceship%20Titanic-blue?logo=huggingface)](https://huggingface.co/spaces/aylintokgoz27/SpaceShip)
+[![Github](https://img.shields.io/badge/Github-SpaceShip-blue?logo=github)](https://github.com/tamerrtokgoz-max/Final/blob/main/07_spaceship_titanic.ipynb)
+
 ---
 
 # 08 🕺 Motion-S: Hierarchical Text-to-Motion Generation
@@ -151,6 +159,7 @@ Key Achievements:
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-Motion%20S_MPNEt-blue?logo=kaggle)](https://www.kaggle.com/code/tamertokgz/motion-s-mpnet-minilm/notebook)
 [![HuggingFace](https://img.shields.io/badge/HuggingFace-MotionS-blue?logo=huggingface)](https://huggingface.co/spaces/TamerTokgoz/MotionS)
+[![Github](https://img.shields.io/badge/Github-MotionS-blue?logo=github)](https://github.com/tamerrtokgoz-max/Final/blob/main/08_motion-sentnce-sbert.ipynb)
 ---
 
 # 09 🐦 BirdCLEF 2026 — From voice to Bird
@@ -168,6 +177,7 @@ Key Achievements
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-Bird%20Clef_2026-blue?logo=kaggle)](https://www.kaggle.com/code/tamertokgz/bird-2026/notebook)
 [![HuggingFace](https://img.shields.io/badge/HuggingFace-Bird%20Clef-blue?logo=huggingface)](https://huggingface.co/spaces/aylintokgoz27/BirdClef)
+[![Github](https://img.shields.io/badge/Github-Bird_2026-blue?logo=github)](https://github.com/tamerrtokgoz-max/Final/blob/main/09_bird-2026.ipynb)
 ---
 
 # 10 🎬 IMDB Sentiment Analysis with Word2Vec & Logistic Regression
@@ -193,7 +203,8 @@ Language: Python 3.10+
 
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-Bag%20of%20words-blue?logo=kaggle)](https://www.kaggle.com/code/tamertokgz/bags-of-words)
-[![HuggingFace](https://img.shields.io/badge/HuggingFace-Bird%20Clef-blue?logo=huggingface)](https://huggingface.co/spaces/aylintokgoz27/BagsOfWord)
+[![HuggingFace](https://img.shields.io/badge/HuggingFace-Bag%20of%20Words-blue?logo=huggingface)](https://huggingface.co/spaces/aylintokgoz27/BagsOfWord)
+[![Github](https://img.shields.io/badge/Github-Bag%20of%20Words-blue?logo=github)](https://github.com/tamerrtokgoz-max/Final/blob/main/10_bags-of-words.ipynb)
 ---
 
 # 11 🌪️ NLP with Disaster Tweets — DistilBERT Fine-Tuning
@@ -218,6 +229,7 @@ Project Overview
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-NLP%20Disaster%20Tweets-blue?logo=kaggle)](https://www.kaggle.com/code/tamertokgz/nlp-disaster-tweets)
 [![HuggingFace](https://img.shields.io/badge/HuggingFace-Disaster%20Tweets-blue?logo=huggingface)](https://huggingface.co/spaces/aylintokgoz27/DisasterTweets)
+[![Github](https://img.shields.io/badge/Github-NLP%20Disaster%20Tweets-blue?logo=github)](https://github.com/tamerrtokgoz-max/Final/blob/main/11_nlp-disaster-tweets.ipynb)
 ---
 
 # 12 🌱 Irrigation Need Prediction with LightGBM
@@ -233,7 +245,8 @@ Key Achievements:
 * Live interactive demo deployed on Hugging Face Spaces.
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-Irrigation%20Need-blue?logo=kaggle)](https://www.kaggle.com/code/tamertokgz/irrigation-need/notebook)
-[![HuggingFace](https://img.shields.io/badge/HuggingFace-Disaster%20Tweets-blue?logo=huggingface)](https://huggingface.co/spaces/aylintokgoz27/IrrigationNeed)
+[![HuggingFace](https://img.shields.io/badge/HuggingFace-Irrigation%20Need-blue?logo=huggingface)](https://huggingface.co/spaces/aylintokgoz27/IrrigationNeed)
+[![Github](https://img.shields.io/badge/Github-Irrigation%20Need-blue?logo=github)](https://github.com/tamerrtokgoz-max/Final/blob/main/12_irrigation-need.ipynb)
 ---
 
 # 13 🎨 Monet Style Transfer with CycleGAN
@@ -251,6 +264,7 @@ Key Achievements:
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-Monet%20Style-blue?logo=kaggle)](https://www.kaggle.com/code/tamertokgz/monet-style)
 [![HuggingFace](https://img.shields.io/badge/HuggingFace-Monet%20Style-blue?logo=huggingface)](https://huggingface.co/spaces/TamerTokgoz/MonetStyle)
+[![Github](https://img.shields.io/badge/Github-Monet%20Style-blue?logo=github)](https://github.com/tamerrtokgoz-max/Final/blob/main/13_monet-style.ipynb)
 ---
 
 # 14 🏙️ Data Science London — Scikit-Learn Binary Classifier
@@ -274,7 +288,8 @@ Key Achievements:
 * Notebook Platform: Kaggle Kernels
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-Data%20Science%20London-blue?logo=kaggle)](https://www.kaggle.com/code/tamertokgz/data-science-london)
-[![HuggingFace](https://img.shields.io/badge/HuggingFace-Bike%20Share-blue?logo=huggingface)](https://huggingface.co/spaces/aylintokgoz27/DataScience)
+[![HuggingFace](https://img.shields.io/badge/HuggingFace-Data%20Science%20London-blue?logo=huggingface)](https://huggingface.co/spaces/aylintokgoz27/DataScience)
+[![Github](https://img.shields.io/badge/Github-Data%20Science%20London-blue?logo=github)](https://github.com/tamerrtokgoz-max/Final/blob/main/14_data-science-london.ipynb)
 ---
 
 # 15 🚲 Bike Sharing Demand Prediction
@@ -302,6 +317,7 @@ Key Achievements
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-Bike%20Sharing%20Demand-blue?logo=kaggle)](https://www.kaggle.com/code/tamertokgz/bike-share)
 [![HuggingFace](https://img.shields.io/badge/HuggingFace-Bike%20Share-blue?logo=huggingface)](https://huggingface.co/spaces/TamerTokgoz/BikeShare)
+[![Github](https://img.shields.io/badge/Bike%20Sharing%20Demand-blue?logo=github)](https://github.com/tamerrtokgoz-max/Final/blob/main/15_bike-share.ipynb)
 ---
 
 
@@ -320,7 +336,8 @@ Key Achievements:
 * Live interactive demo deployed on Hugging Face Spaces (draw a digit, get a prediction).
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-MNIST%20Digit%20Recognizer-blue?logo=kaggle)](https://www.kaggle.com/code/tamertokgz/birth-of-vision-mnist-digit-recognizer)
-[![HuggingFace](https://img.shields.io/badge/HuggingFace-F1_%20PitStop-blue?logo=huggingface)](https://huggingface.co/spaces/aylintokgoz27/BirthOfVision)
+[![HuggingFace](https://img.shields.io/badge/HuggingFace-MNIST%20Digit%20Recognizer-blue?logo=huggingface)](https://huggingface.co/spaces/aylintokgoz27/BirthOfVision)
+[![Github](https://img.shields.io/badge/github-MNIST%20Digit%20Recognizer-blue?logo=github)](https://github.com/tamerrtokgoz-max/Final/blob/main/16_birth-of-vision.ipynb)
 ---
 
 # 17 🏎️ F1 Pit Stop Prediction — Kaggle Playground Series S6E5
@@ -343,6 +360,7 @@ The project is designed for motorsport analytics enthusiasts, data scientists, a
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-F1%20Pit%20Stop-blue?logo=kaggle)](https://www.kaggle.com/code/tamertokgz/f1-pit-stops)
 [![HuggingFace](https://img.shields.io/badge/HuggingFace-F1_%20PitStop-blue?logo=huggingface)](https://huggingface.co/spaces/TamerTokgoz/F1_PitStop)
+[![Github](https://img.shields.io/badge/github-F1_%20PitStop-blue?logo=github)](https://github.com/tamerrtokgoz-max/Final/blob/main/17_f1-pit-stops.ipynb)
 ---
 
 # 18 🔍 Multilingual NLI — Contradictory, My Dear Watson
@@ -362,6 +380,7 @@ Key Achievements:
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-Contradictory%20Dear%20Watson-blue?logo=kaggle)](https://www.kaggle.com/code/tamertokgz/contradictory-dear-watson)
 [![HuggingFace](https://img.shields.io/badge/HuggingFace-Dear%20Watson-blue?logo=huggingface)](https://huggingface.co/spaces/aylintokgoz27/ContradictoryDearwatson)
+[![Github](https://img.shields.io/badge/github-Dear%20Watson-blue?logo=github)](https://github.com/tamerrtokgoz-max/Final/blob/main/18_contradictory-dearwatson.ipynb)
 ---
 
 # 19 🛒 Store Sales Time Series Forecasting
@@ -378,8 +397,9 @@ Key Achievements:
 * Achieved Validation RMSLE ≈ 0.438 with a tuned LightGBM model.
 * Deployed a live interactive demo on Hugging Face Spaces.
 
-[![Kaggle](https://img.shields.io/badge/Kaggle-Contradictory%20Dear%20Watson-blue?logo=kaggle)](https://www.kaggle.com/code/tamertokgz/store-sales-time-series)
+[![Kaggle](https://img.shields.io/badge/Kaggle-Store%20Sales-blue?logo=kaggle)](https://www.kaggle.com/code/tamertokgz/store-sales-time-series)
 [![HuggingFace](https://img.shields.io/badge/HuggingFace-Store%20Sales-blue?logo=huggingface)](https://huggingface.co/spaces/TamerTokgoz/StoreSales)
+[![Github](https://img.shields.io/badge/github-Store%20Sales-blue?logo=github)](https://github.com/tamerrtokgoz-max/Final/blob/main/19_store_sales.ipynb)
 ---
 
 
@@ -398,6 +418,7 @@ Highlights
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-Heart%20Disease-blue?logo=kaggle)](https://www.kaggle.com/code/tamertokgz/heart-disease)
 [![HuggingFace](https://img.shields.io/badge/HuggingFace-Heart%20Disease-blue?logo=huggingface)](https://huggingface.co/spaces/TamerTokgoz/HeartDisease)
+[![Github](https://img.shields.io/badge/github-Heart%20Disease-blue?logo=github)](https://github.com/tamerrtokgoz-max/Final/blob/main/20_heart-disease.ipynb)
 ---
 
 

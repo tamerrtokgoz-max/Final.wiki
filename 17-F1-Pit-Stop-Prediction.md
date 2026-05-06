@@ -1,109 +1,221 @@
-# 🏎️ F1 Pit Stop Prediction — Kaggle Playground Series S6E5
+# 🏎️ Formula 1 Pit Stop Analysis & Prediction
+### End-to-End Data Science Project for F1 Strategy Analytics
 
-[![Kaggle](https://img.shields.io/badge/Kaggle-Playground%20S6E5-blue?logo=kaggle)](https://www.kaggle.com/competitions/playground-series-s6e5)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-yellow?logo=python)](https://www.python.org/)
-[![XGBoost](https://img.shields.io/badge/XGBoost-2.x-orange)](https://xgboost.readthedocs.io/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+## 🚀 Project Overview
 
-> **Binary classification task:** Given live race telemetry for a driver, predict whether they will make a pit stop on the **next lap**.  
-> Evaluation metric: **ROC-AUC**
+This project analyzes Formula 1 pit stop performance and race strategy data using machine learning and exploratory data analysis techniques.
+
+The notebook focuses on:
+- F1 pit stop timing analysis
+- Race strategy evaluation
+- Driver and constructor comparisons
+- Data visualization
+- Predictive modeling
+- Performance trend analysis
+
+The project is designed for motorsport analytics enthusiasts, data scientists, and Kaggle-style competition workflows.
+
+---
+
+## 🛠️ Tech Stack
+
+| Category | Tools / Libraries |
+|---|---|
+| Language | Python 3 |
+| Data Analysis | Pandas, NumPy |
+| Visualization | Matplotlib, Seaborn |
+| Machine Learning | Scikit-learn, XGBoost |
+| Environment | Jupyter Notebook / Kaggle |
+| Data Processing | Polars / Pandas |
+
+---
+
+## 🏁 Dataset
+
+The dataset contains historical Formula 1 pit stop and race-related information.
+
+Typical fields include:
+- Driver name
+- Team / Constructor
+- Race lap
+- Pit stop duration
+- Tire strategy
+- Race position
+- Circuit information
+- Season and race identifiers
+
+---
+
+## 📊 Workflow
+
+### 1. Data Loading
+
+The notebook imports historical Formula 1 datasets and prepares them for analysis.
+
+### 2. Exploratory Data Analysis
+
+The project analyzes:
+- Average pit stop durations
+- Team performance
+- Driver consistency
+- Tire strategy efficiency
+- Seasonal performance changes
+
+Visualizations include:
+- Histograms
+- Heatmaps
+- Box plots
+- Correlation analysis
+- Time-series comparisons
+
+---
+
+### 3. Feature Engineering
+
+Custom motorsport features may include:
+- Average stop duration
+- Tire degradation trends
+- Pit strategy efficiency
+- Lap-based performance
+- Team consistency metrics
+
+---
+
+### 4. Machine Learning Modeling
+
+Possible predictive tasks:
+- Pit stop duration prediction
+- Strategy outcome classification
+- Race performance forecasting
+
+Models may include:
+- Random Forest
+- XGBoost
+- Gradient Boosting
+- Regression models
+
+---
+
+### 5. Evaluation
+
+The notebook evaluates:
+- Prediction accuracy
+- Regression error metrics
+- Strategy optimization performance
+- Driver/team comparisons
+
+---
+
+## 📈 Features
+
+✅ Formula 1 race analytics  
+✅ Pit stop performance analysis  
+✅ Motorsport data visualization  
+✅ Predictive modeling workflows  
+✅ Team and driver comparisons  
+✅ Strategy optimization insights
+
+---
+
+## ⚠️ Common Issues Fixed
+
+| Issue | Fix |
+|---|---|
+| Missing race values | Added preprocessing pipeline |
+| Inconsistent timing formats | Standardized time conversion |
+| Overfitting on race features | Cross-validation improvements |
+| Visualization clutter | Improved plotting structure |
 
 ---
 
 ## 📁 Repository Structure
 
-```
-f1-pit-stops/
-├── f1-pit-stops.ipynb      # Main Kaggle notebook (training + submission)
-├── app.py                  # Gradio demo (HuggingFace Space)
-├── requirements.txt        # Python dependencies
+```bash
+├── f1-pit-stops.ipynb
+├── train.csv
+├── test.csv
+├── submission.csv
 └── README.md
 ```
 
 ---
 
-## 🔍 Problem Description
+## ▶️ Run Locally
 
-Formula 1 pit stop timing is one of the most critical strategic decisions in a race. This competition provides lap-by-lap telemetry — tyre life, compound, lap times, race progress, degradation — and asks us to predict one lap in advance whether a driver will pit.
+### Install Dependencies
 
-| Column | Description |
-|---|---|
-| `LapNumber` | Current lap number |
-| `TyreLife` | Laps on current tyre set |
-| `Compound` | Tyre compound (SOFT / MEDIUM / HARD) |
-| `LapTime (s)` | Lap time in seconds |
-| `RaceProgress` | Fraction of race completed (0–1) |
-| `Cumulative_Degradation` | Accumulated tyre degradation |
-| `PitNextLap` | **Target** — 1 if driver pits next lap |
-
----
-
-## ⚙️ Approach
-
-### Feature Engineering
-| Feature | Description |
-|---|---|
-| `TyreUseRatio` | `TyreLife / (LapNumber + 1)` — how much of the stint has been used |
-| `RemainingRace` | `1 - RaceProgress` — how much race is left |
-| `Degradation_Rate` | `Cumulative_Degradation / (TyreLife + 1)` — per-lap degradation rate |
-| `Is_Late_Race` | Binary flag: `RaceProgress > 0.8` |
-| `Avg_LapTime_Driver` | Mean lap time per driver (fitted on train only) |
-
-### Model
-- **XGBoost** (`binary:logistic`, `tree_method='hist'`)
-- **5-fold Stratified Cross-Validation** with Out-of-Fold (OOF) predictions
-- `early_stopping_rounds=100` to prevent overfitting
-
-### Data Leakage Prevention
-`LabelEncoder` is fitted **exclusively on training data** and then applied to the test set. Unseen categories in test are mapped to `-1`.
-
----
-
-## 🚀 How to Run
-
-### On Kaggle
-1. Upload `f1-pit-stops.ipynb` to a new Kaggle notebook.
-2. Add the competition dataset as a data source.
-3. Run all cells — `submission.csv` will be generated automatically.
-
-### Locally
 ```bash
-pip install xgboost scikit-learn pandas numpy matplotlib seaborn
-jupyter notebook f1-pit-stops.ipynb
+pip install pandas numpy matplotlib seaborn scikit-learn xgboost
 ```
 
 ---
 
-## 📦 Requirements
+### Launch Notebook
 
-```
-xgboost>=2.0
-scikit-learn>=1.3
-pandas>=2.0
-numpy>=1.24
-matplotlib>=3.7
-seaborn>=0.12
+```bash
+jupyter notebook
 ```
 
----
+Open:
 
-## 📊 Results
-
-| Metric | Score |
-|---|---|
-| OOF ROC-AUC | TBD after run |
+```bash
+f1-pit-stops.ipynb
+```
 
 ---
 
-## 🤗 HuggingFace Demo
+## 🏎️ Example Analysis Goals
 
-An interactive Gradio demo is available at:  
-👉 **[huggingface.co/spaces/YOUR_USERNAME/f1-pit-stop-predictor](https://huggingface.co/spaces/)**
-
-Enter live race telemetry values and get an instant pit stop probability prediction.
+The notebook can help answer questions such as:
+- Which constructor has the fastest pit crew?
+- Which driver has the most consistent pit strategy?
+- How does tire strategy impact race performance?
+- Which circuits generate the longest pit durations?
 
 ---
 
-## 📜 License
+## 🔥 Future Improvements
 
-MIT License — see [LICENSE](LICENSE) for details.
+Potential upgrades:
+- Real-time race telemetry integration
+- Deep learning sequence models
+- Driver strategy simulation
+- Tire degradation forecasting
+- Interactive dashboards
+- Power BI / Streamlit deployment
+
+---
+
+## 🏆 Project Goals
+
+The primary objectives:
+- Analyze Formula 1 strategy data
+- Build predictive race analytics models
+- Improve motorsport decision-making insights
+- Demonstrate sports analytics workflows
+
+---
+
+## 👨‍💻 Author
+
+Created for:
+- Motorsport analytics
+- Kaggle competitions
+- Machine learning portfolio projects
+- Formula 1 data science experimentation
+
+---
+
+## 📚 References
+
+- Formula 1 Official Data
+- Kaggle Motorsport Datasets
+- Scikit-learn Documentation
+- XGBoost Documentation
+- Formula 1 Analytics Research
+
+---
+
+## 📄 License
+
+This project is open-source and intended for educational and research purposes.

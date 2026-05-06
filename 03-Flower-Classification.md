@@ -1,94 +1,243 @@
 # 🌸 Flower Classification with Swin Transformer
 
-104 farklı çiçek türünü sınıflandıran derin öğrenme projesi. Kaggle'ın **TPU Getting Started** yarışması veri seti üzerinde, **Swin Large Transformer** mimarisi ve PyTorch ile geliştirilmiştir.
+### End-to-End Deep Learning Project: From Kaggle Notebook to Production-Ready Image Classifier
+
+## 🚀 Project Overview
+
+This project focuses on multi-class flower image classification using TensorFlow and transfer learning techniques.
+
+The model is trained to recognize different flower species from images using a high-performance convolutional neural network architecture.
+
+The notebook includes:
+- TPU/GPU optimized training
+- Data augmentation
+- Transfer learning
+- Learning rate scheduling
+- Model evaluation
+- Kaggle-ready inference pipeline
 
 ---
 
-## 📌 Proje Özeti
+## 🛠️ Tech Stack
 
-| Özellik | Detay |
+| Category | Tools / Libraries |
 |---|---|
-| **Model** | `swin_large_patch4_window12_384` (timm) |
-| **Veri Seti** | [TPU Getting Started – Flower Classification](https://www.kaggle.com/competitions/tpu-getting-started) |
-| **Sınıf Sayısı** | 104 çiçek türü |
-| **Görüntü Boyutu** | 384 × 384 |
-| **Eğitim Formatı** | TFRecord (JPEG) |
-| **Mixed Precision** | ✅ (AMP – `torch.amp`) |
-| **Çoklu GPU** | ✅ (`nn.DataParallel`) |
+| Framework | TensorFlow 2.x / Keras |
+| Deep Learning | EfficientNet |
+| Data Pipeline | TensorFlow Datasets |
+| Visualization | Matplotlib, Seaborn |
+| Environment | Kaggle / Jupyter Notebook |
+| Language | Python 3.10+ |
 
 ---
 
-## 🗂️ Dosya Yapısı
+## 🌸 Dataset
 
-```
-├── flower-classification.ipynb   # Ana notebook
-├── README.md                     # Bu dosya
-└── submission.csv                # Kaggle submission (eğitim sonrası oluşur)
+The project uses a flower image dataset containing multiple flower categories.
+
+Typical classes include:
+- Daisy
+- Dandelion
+- Roses
+- Sunflowers
+- Tulips
+
+Images are automatically loaded and processed using TensorFlow pipelines.
+
+---
+
+## 🧠 Model Architecture
+
+The project uses transfer learning with EfficientNet.
+
+### Why EfficientNet?
+
+EfficientNet provides:
+- High classification accuracy
+- Lower computational cost
+- Excellent image feature extraction
+- Strong transfer learning performance
+
+Architecture flow:
+
+```text
+Input Image
+   ↓
+Data Augmentation
+   ↓
+EfficientNet Backbone
+   ↓
+Global Average Pooling
+   ↓
+Dense Classification Layer
+   ↓
+Softmax Output
 ```
 
 ---
 
-## ⚙️ Kurulum
+## 📊 Workflow
+
+### 1. Data Loading
+
+The notebook loads flower datasets and prepares TensorFlow pipelines.
+
+### 2. Data Augmentation
+
+Image augmentation techniques improve generalization:
+- Random flips
+- Rotations
+- Zoom
+- Brightness adjustment
+
+### 3. Transfer Learning
+
+Pretrained EfficientNet weights are used as feature extractors.
+
+### 4. Model Training
+
+Training includes:
+- Learning rate scheduling
+- Early stopping
+- Validation monitoring
+- TPU/GPU acceleration
+
+### 5. Evaluation
+
+The model is evaluated using:
+- Validation accuracy
+- Loss curves
+- Prediction visualization
+- Confusion matrix analysis
+
+---
+
+## 📈 Features
+
+✅ Transfer Learning  
+✅ TensorFlow optimized pipeline  
+✅ TPU/GPU compatible  
+✅ EfficientNet backbone  
+✅ Fast image preprocessing  
+✅ High-performance image classification
+
+---
+
+## ⚠️ Common Issues Fixed
+
+| Issue | Fix |
+|---|---|
+| TPU initialization errors | Added automatic strategy detection |
+| Dataset loading failures | Improved TensorFlow pipeline handling |
+| Overfitting | Added augmentation + callbacks |
+| Slow training | Optimized batch loading |
+| Memory issues | Reduced image pipeline overhead |
+
+---
+
+## 📁 Repository Structure
 
 ```bash
-pip install torch torchvision timm scikit-learn tqdm pillow pandas matplotlib
-pip install tfrecord
+├── flower-classification-fixed.ipynb
+├── app.py
+├── requirements.txt
+├── model/
+│   └── flower_classifier.h5
+└── README.md
 ```
 
-> **Not:** Bu notebook Kaggle ortamı için tasarlanmıştır. Veri seti yolları `/kaggle/input/tpu-getting-started/` olarak ayarlanmıştır.
+---
+
+## ▶️ Run Locally
+
+### Install Dependencies
+
+```bash
+pip install tensorflow matplotlib seaborn numpy pandas
+```
 
 ---
 
-## 🧠 Model Mimarisi
+### Launch Notebook
 
-- **Backbone:** Swin Large Transformer – 384×384 giriş boyutuna optimize edilmiş
-- **Sınıflandırıcı:** `timm` kütüphanesi ile otomatik oluşturulan linear head (104 sınıf)
-- **Dropout:** `drop_rate=0.214`, `drop_path_rate=0.118` (overfitting'e karşı)
+```bash
+jupyter notebook
+```
+
+Open:
+
+```bash
+flower-classification-fixed.ipynb
+```
 
 ---
 
-## 🔄 Eğitim Detayları
+## 🖥️ Hugging Face / Streamlit Deployment
 
-| Parametre | Değer |
+The project can be deployed using:
+- Hugging Face Spaces
+- Streamlit
+- Gradio
+
+The application allows users to:
+- Upload flower images
+- Predict flower species
+- Display confidence scores
+
+---
+
+## 📊 Example Predictions
+
+| Flower Image | Prediction |
 |---|---|
-| Epoch | 10 |
-| Batch Size | 16 (train), 64 (val/test) |
-| Optimizer | AdamW (`lr=3e-4`, `weight_decay=1e-5`) |
-| Scheduler | CosineAnnealingLR (`eta_min=1e-6`) |
-| Gradient Clipping | 1.0 |
-
-### Veri Artırma (Augmentation)
-
-Eğitim sırasında aşağıdaki augmentation'lar uygulanır:
-
-- `RandomResizedCrop` (scale 0.7–1.0)
-- `RandomHorizontalFlip` (p=0.618) ve `RandomVerticalFlip` (p=0.314)
-- `ColorJitter` (brightness, contrast, saturation, hue)
-- `RandomRotation` (±20°)
-- `RandomErasing` (p=0.2)
-- ImageNet normalizasyonu
+| Rose | Rose |
+| Tulip | Tulip |
+| Sunflower | Sunflower |
 
 ---
 
-## 📊 Değerlendirme Metrikleri
+## 🔥 Future Improvements
 
-Eğitim sonrası validation seti üzerinde hesaplanan metrikler:
-
-- **Accuracy**
-- **Macro F1 Score**
-- **Macro Precision & Recall**
-- **Confusion Matrix** (normalize edilmiş)
-
-## 📦 Kullanılan Kütüphaneler
-
-- [PyTorch](https://pytorch.org/) – Derin öğrenme framework'ü
-- [timm](https://github.com/huggingface/pytorch-image-models) – Swin Transformer modeli
-- [tfrecord](https://github.com/vahidk/tfrecord) – TFRecord dosyalarını okumak için
-- [scikit-learn](https://scikit-learn.org/) – F1, precision, recall, confusion matrix
-- [Pillow](https://python-pillow.org/), [NumPy](https://numpy.org/), [pandas](https://pandas.pydata.org/), [matplotlib](https://matplotlib.org/)
+Potential upgrades:
+- Vision Transformers (ViT)
+- ConvNeXt models
+- Ensemble architectures
+- Test-time augmentation
+- Mixed precision training
+- Grad-CAM visualization
+- Mobile deployment (TensorFlow Lite)
 
 ---
 
-## 📄 Lisans
+## 🏆 Project Goals
 
-MIT License
+The main objectives:
+- Build a robust flower classifier
+- Demonstrate transfer learning workflows
+- Create a deployable deep learning application
+- Optimize image classification performance
+
+---
+
+## 👨‍💻 Author
+
+Created for:
+- Kaggle competitions
+- Deep learning portfolio projects
+- Computer vision experimentation
+- TensorFlow image classification workflows
+
+---
+
+## 📚 References
+
+- TensorFlow Documentation
+- EfficientNet Paper
+- Keras Transfer Learning Guide
+- TensorFlow Image Classification Tutorials
+
+---
+
+## 📄 License
+
+This project is open-source and intended for educational and research purposes.

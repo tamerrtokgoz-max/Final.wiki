@@ -317,7 +317,7 @@ Key Achievements
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-Bike%20Sharing%20Demand-blue?logo=kaggle)](https://www.kaggle.com/code/tamertokgz/bike-share)
 [![HuggingFace](https://img.shields.io/badge/HuggingFace-Bike%20Share-blue?logo=huggingface)](https://huggingface.co/spaces/TamerTokgoz/BikeShare)
-[![Github](https://img.shields.io/badge/Bike%20Sharing%20Demand-blue?logo=github)](https://github.com/tamerrtokgoz-max/Final/blob/main/15_bike-share.ipynb)
+[![Github](https://img.shields.io/badge/github-Bike%20Sharing%20Demand-blue?logo=github)](https://github.com/tamerrtokgoz-max/Final/blob/main/15_bike-share.ipynb)
 ---
 
 

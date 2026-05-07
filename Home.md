@@ -33,7 +33,7 @@ The solution includes:
 * Kaggle submission generation
 
 [![Kaggle](https://img.shields.io/badge/Kaggle-Predict%20Next%20Day-blue?logo=kaggle)](https://www.kaggle.com/code/tamertokgz/stock-market-signal-predict-next-day-returns)
-[![HuggingFace](https://img.shields.io/badge/HuggingFace-Predict%20Next%20Day-blue?logo=huggingface)](https://huggingface.co/spaces/aylintokgoz27/PredictNDR)
+[![HuggingFace](https://img.shields.io/badge/HuggingFace-Predict%20Next%20Day-blue?logo=huggingface)](https://huggingface.co/spaces/TamerTokgoz/StockMarket_Momentum)
 [![Github](https://img.shields.io/badge/Github-Predict%20Next%20Day-blue?logo=github)](https://github.com/tamerrtokgoz-max/Final/blob/main/02_stock-market-signal-predict-next-day-returns.ipynb)
 ---
 
